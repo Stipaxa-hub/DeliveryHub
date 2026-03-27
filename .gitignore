@@ -1,0 +1,162 @@
+# =============================================================================
+# SyrveDelivery — .gitignore
+# =============================================================================
+
+# =============================================================================
+# SECRETS — NEVER commit these. Ever.
+# If you accidentally commit a secret, rotate it immediately.
+# =============================================================================
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.p12
+*.jks
+application-local.yml
+application-secrets.yml
+**/src/main/resources/application-local.yml
+
+# =============================================================================
+# MAVEN
+# =============================================================================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.mvn/
+mvnw
+mvnw.cmd
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+
+# =============================================================================
+# INTELLIJ IDEA
+# =============================================================================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+
+# =============================================================================
+# ECLIPSE
+# =============================================================================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# =============================================================================
+# VSCODE
+# =============================================================================
+.vscode/
+*.code-workspace
+
+# =============================================================================
+# JAVA
+# =============================================================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# =============================================================================
+# SPRING BOOT
+# =============================================================================
+spring-shell.log
+
+# =============================================================================
+# LOGS
+# =============================================================================
+logs/
+*.log
+*.log.*
+log/
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+# Don't ignore docker-compose.yml itself — that's tracked
+# But ignore override files with local secrets
+docker-compose.override.yml
+docker-compose.local.yml
+
+# =============================================================================
+# NODE / REACT (frontend)
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+frontend/customer-app/dist/
+frontend/customer-app/build/
+frontend/admin-panel/dist/
+frontend/admin-panel/build/
+frontend/customer-app/.env
+frontend/admin-panel/.env
+.npm
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# =============================================================================
+# OS FILES
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encdata
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+
+# =============================================================================
+# KUBERNETES & HELM
+# =============================================================================
+# Ignore rendered Helm templates (generated files)
+infrastructure/helm/**/charts/
+infrastructure/helm/**/*.lock
+# NEVER commit real K8s secrets
+infrastructure/k8s/secrets/
+*.sealed-secret.yml
+
+# =============================================================================
+# TESTCONTAINERS
+# =============================================================================
+.testcontainers.properties
+
+# =============================================================================
+# MISC
+# =============================================================================
+*.tmp
+*.temp
+*.swp
+*.swo
+.cache/
+tmp/
+temp/
